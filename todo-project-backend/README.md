@@ -19,17 +19,20 @@ Spring Bootと Reactを連携させたタスク管理アプリケーションで
 ## アプリケーションのデモ画像
 ![my ToDo 画面](./docs/Top.png)
 *Top画面*
+
 ![my ToDo 画面](./docs/add.png)
 *タスク追加＆表示*
+
 ![my ToDo 画面](./docs/search.png)
 *検索中*
+
 ![my ToDo 画面 活用時](./docs/check.png)
 *タスク完了時のチェックボックスを実装*
 
 ## 主な使用技術
 * **フロントエンド**：React, Vite, JavaScript, CSS
 * **バックエンド**：Java21, Spring Boot, Spring Web / Spring Data JPA, Maven
-* **データベース**：MySQL 8.0 (Docker / コンテナ名:`todo-maysql`)
+* **データベース**：MySQL 8.0 (Docker / コンテナ名:`todo-mysql`)
 * **etc**:GitHub
 
 ## ER 図
