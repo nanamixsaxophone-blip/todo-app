@@ -20,11 +20,16 @@ function App() {
 
   //初回読み込み
   useEffect(() => {
-    fetchTodos().catch((err) => {
-      console.error("タスク一覧の取得に失敗しました:", err);
-      setError("タスク一覧を取得できませんでした。バックエンドの起動状態を確認してください。");
-    });
-  }, [fetchTodos]);
+    const loadTodos = async () => {
+      try{
+        await fetchTodos();
+      } catch (err){
+        console.error("タスク一覧の取得に失敗しました。:", err);
+        setError("タスク一覧を取得できませんでした。バックエンドの起動状態を確認してください。");
+      }
+    };
+    loadTodos();
+  },[fetchTodos]);
 
   //追加
   const addTodo = async (e) => {
