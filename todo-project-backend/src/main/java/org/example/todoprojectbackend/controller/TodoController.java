@@ -13,18 +13,21 @@ public class TodoController {
     private final TodoRepository repository;
 
     public TodoController(TodoRepository repository) {
+
         this.repository = repository;
     }
 
     //一覧取得
     @GetMapping
     public List<Todo> getAll(){
+
         return repository.findAll();
     }
 
     //新規追加
     @PostMapping
     public Todo create(@RequestBody Todo todo) {
+
         return repository.save(todo);
     }
 
@@ -32,6 +35,13 @@ public class TodoController {
     @DeleteMapping("/{id}")
     public void delete(@PathVariable Long id) {
         repository.deleteById(id);
+    }
 
+    //更新
+    @PutMapping("/{id}")
+    public Todo toggleComplete(@PathVariable Long id){
+        Todo todo = repository.findById(id).orElseThrow();
+        todo.setCompleted(!todo.isCompleted());
+        return repository.save(todo);
     }
 }
