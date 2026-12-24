@@ -18,32 +18,55 @@ Spring Bootと Reactを連携させたタスク管理アプリケーションで
 
 ## アプリケーションのデモ画像
 ![my ToDo 画面](./docs/Top.png)
+
 *Top画面*
 
 ![my ToDo 画面](./docs/add.png)
+
 *タスク追加＆表示*
 
 ![my ToDo 画面](./docs/search.png)
+
 *検索中*
 
 ![my ToDo 画面 活用時](./docs/check.png)
+
 *タスク完了時のチェックボックスを実装*
 
 ## 主な使用技術
 * **フロントエンド**：React, Vite, JavaScript, CSS
-* **バックエンド**：Java21, Spring Boot, Spring Web / Spring Data JPA, Maven
+* **バックエンド**：Java 21, Spring Boot, Spring Web / Spring Data JPA, Maven
 * **データベース**：MySQL 8.0 (Docker / コンテナ名:`todo-mysql`)
-* **etc**:GitHub
+* **その他**：GitHub
 
 ## ER 図
 現時点では単一テーブル（`todos`）構成を想定しています。
 ![ER図](./docs/ER.png)
+
 *単一構成です。*
 
-##ローカル環境での起動方法
+## ローカル環境での起動方法
 * ①Docker Desktopで todo-mysql コンテナを起動する。
+```bash
+docker start todo-mysql
+```
+※composeファイルを使っている場合： docker compose up -d
+
 * ②cd todo-project-backendを実行し、ディレクトリを移動。SpringBootを起動する。
-* ③VSコードで、cd todo-front<br>
-npm install<br>
-  npm run dev　を実行し、Reactを起動する。
+
+```bash
+  cd todo-project-backend
+  .\mvnw spring-boot:run
+```
+※application.properties は環境変数（DB_URL / DB_USERNAME / DB_PASSWORD）を参照するため、設定してから起動します。
+
+* ③VSコードで
+```bash
+cd todo-front
+npm install
+npm run dev
+```
+　を実行し、Reactを起動する。
+
 * ④ブラウザで http://localhost:5173/ にアクセスする。
+
